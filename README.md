@@ -1,6 +1,6 @@
 # SpeechVoice
 
-Offline dictation (Oido) and read-aloud (Heart Nano) apps. Both are **test releases**.
+Offline dictation (Oido) and read-aloud (Heart Nano) apps. Both are **test releases**. Both have been tested and work: Windows on a Windows 10 PC, Android on a phone.
 
 | Platform | Download | Source |
 |---|---|---|
