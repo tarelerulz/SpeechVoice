@@ -12,7 +12,7 @@ Both were measured on the same PC (Intel Core i5-2500). All times are in millise
 
 ## Heart Nano
 
-| Heart Nano on FreeBSD 15 (engine in packages 0.1.3 and 0.1.4) | Audio made | 4 threads | 1 thread |
+| Heart Nano on FreeBSD 15 (engine in packages 0.1.3 to 0.1.5) | Audio made | 4 threads | 1 thread |
 |---|---:|---:|---:|
 | Short sentence | 3.3 s | **29 ms** | 34 ms |
 | Sentence | 6.9 s | **41 ms** | 49 ms |
