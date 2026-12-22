@@ -10,7 +10,7 @@ Offline dictation (Oido) and read-aloud (Heart Nano) apps. Both are **test relea
 
 ## Speed
 
-FreeBSD and Windows times for Oido and Heart Nano: **[SPEED.md](SPEED.md)**
+FreeBSD and Windows times for Oido and Heart Nano, and Oido word accuracy on FreeBSD: **[SPEED.md](SPEED.md)**
 
 GPL-3.0. Bundled and downloaded parts keep their own licenses: see [android/notices/NOTICES.md](android/notices/NOTICES.md), [windows/notices](windows/notices) and [windows/README.md](windows/README.md).
 

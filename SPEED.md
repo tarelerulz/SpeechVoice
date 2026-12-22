@@ -25,6 +25,15 @@ Both were measured on the same PC (Intel Core i5-2500). All times are in millise
 
 The Windows and FreeBSD Heart Nano times are **not comparable**: they time different steps and different text.
 
+## Oido word accuracy (FreeBSD)
+
+| 40 sentences, 447 words | Words wrong | Sentences with no mistakes |
+|---|---:|---:|
+| With the language model | 27 (about 6 in 100) | 24 |
+| Without it | 21 (about 5 in 100) | 29 |
+
+The FreeBSD engine gave the **same text as the Raspberry Pi 400** on all 40 sentences, both ways. The sentences are computer-made speech, so this does not test a real voice, a microphone, pause cutting or punctuation. Windows and Android were not tested. (2026-12-22)
+
 ## How these were measured
 
 * FreeBSD Oido: median, language model beam 4, the JFK sample clip (11 s). 2026-12-17.
