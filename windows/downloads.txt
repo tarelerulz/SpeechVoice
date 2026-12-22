@@ -1,0 +1,17 @@
+cc.zip 3A8A99A53BA23F48E8F9C41214E3170A97AEB1B0B7D9DD2EB4E2C514669A2797 https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-x86_64.zip
+sharp.zip FE0895AA2930A2B1B65CAA9F37DB8BCA35125EBDF9CC1B99D855F6AFC5FF5946 https://api.nuget.org/v3-flatcontainer/sharpziplib/1.4.2/sharpziplib.1.4.2.nupkg
+audio.zip A124CA7AA72A06384D69088BD8473320F45F787D2446CC34E975DB6D57B49786 https://github.com/0xShug0/audio.cpp/releases/download/v0.9.8-mr3-acemusic/audio-v0.9.8-mr3-acemusic-bin-windows-x64-cpu-portable.zip
+ff.zip C5D528E1DAA9C17C71D7A600C31E1A0983CA739A20DD014159B2B7431B0B1EA7 https://files.pythonhosted.org/packages/d9/07/73b19acba7237928a8199c5526d9370b842bf51db457c4cbe835d7d2b9cd/imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl
+es.zip 41F1E08AC9DEDA2EFD1EA9DE0B81DAB9F5AE3C4B24284F76533D0A7B1DD7ABD7 https://files.pythonhosted.org/packages/9d/ed/a3d872fbad4f3a3f3db0e8c31768ab14e77cd77306de16b8b20b1e1df7ea/espeakng_loader-0.2.4-py3-none-win_amd64.whl
+punct.tar.bz2 9F5E5A72C7D2829635BD074FCE92B6BBD5B78DA8A52E7AD8ED1BE933F366B99D https://github.com/k2-fsa/sherpa-onnx/releases/download/punctuation-models/sherpa-onnx-online-punct-en-2024-08-06.tar.bz2
+sherpa.tar.bz2 EF80BEB418FA56D12C5863397848DE3B3DD4FAC1E61B7F8DC682174F1EA30AE4 https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-win-x64-shared-MD-Release-no-tts-lib.tar.bz2
+c-api.h 584FAB7E0A2E5EFC2655FCF181F5949BF2FB506FBEC0994C042CDF57B3ED277B https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v2.0.4/sherpa-onnx/c-api/c-api.h
+nemo8.tnm 452E332E21F46F161E383A1F26F36294785B2782CB3252928841DD7E6480C68B https://huggingface.co/lokutor-ai/oido-ctc-small-int8/resolve/4c623e538808cd50c0599eb3918dc0043548ba59/nemo8.tnm
+nemo_lm.tlm 00F174F83AD70D865301304FD51897839C542D6F887F8E93E4E1B83938566A1F https://huggingface.co/lokutor-ai/oido-ctc-small-int8/resolve/4c623e538808cd50c0599eb3918dc0043548ba59/nemo_lm.tlm
+heart-nano-f32.gguf 9E9FDDFC10C26E89F080C548BE4778F191A3FB0BA877F35E05BAF67DA42F7476 https://huggingface.co/ampixa/sanoTTS/resolve/31d020e2232c142360cfd30ee3cf52b1e045ec81/gguf/heart-nano-f32.gguf
+heart-f32.gguf B2096B1931F7A3EE238E1FC7794502EC6E10A33F0848FD05BB2C1EE90CB9398C https://huggingface.co/ampixa/sanoTTS/resolve/31d020e2232c142360cfd30ee3cf52b1e045ec81/gguf/heart/heart-f32.gguf
+config.json 0B3FFED9DB2975352D662B4648006E1E6DFDE9892BD30DCAC6FEA3D013607DD6 https://huggingface.co/ampixa/sanoTTS/resolve/31d020e2232c142360cfd30ee3cf52b1e045ec81/gguf/heart/config.json
+VC_redist.x64.exe CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B https://download.visualstudio.microsoft.com/download/pr/ced55bd0-7b56-4221-832d-ba87f2f40e8c/CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe
+naudio.winmm.zip 48DA978D715F219489C050EE8C32C64F80FF73718EBA237EBCBC636BA5902BE3 https://api.nuget.org/v3-flatcontainer/naudio.winmm/2.2.1/naudio.winmm.2.2.1.nupkg
+naudio.core.zip 794645DBFD30E4880663D52D9D9224D55C301FA54228FF623C95D572C7887347 https://api.nuget.org/v3-flatcontainer/naudio.core/2.2.1/naudio.core.2.2.1.nupkg
+lib.zip A5A15955AA405CCE0254F21864944D04C1E3ACADB9271602401945E46EA51648 https://github.com/0xShug0/audio.cpp/releases/download/v0.9.8-mr3-acemusic/audio-v0.9.8-mr3-acemusic-lib-windows-x64-cpu-portable.zip

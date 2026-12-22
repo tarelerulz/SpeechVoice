@@ -1,0 +1,29 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: oido-dictate
+
+Files: *
+Copyright: 2026 Oido Dictate contributors
+License: GPL-3
+ This package bundles binaries built from lokutor-ai/oido, which is licensed
+ under the GNU General Public License version 3. The packaging and the
+ combined work are therefore distributed under GPL-3. The full text is
+ in /usr/share/common-licenses/GPL-3 on Debian systems and in the LICENSE file
+ of the source repository.
+
+Comment:
+ The gpu-port-kit code, shaders and runners are also available separately
+ under the MIT license (see gpu-port-kit/LICENSE in the source).
+ .
+ MODEL WEIGHTS ARE NOT INCLUDED IN THIS PACKAGE. They are downloaded on first
+ run by /usr/lib/oido-dictate/fetch-models.sh from their upstream sources and
+ keep their own licenses:
+   - Oido nemo8 speech model + language model (nemo8.tnm, nemo_lm.tlm, from
+     lokutor-ai/oido-ctc-small-int8 on Hugging Face): CC-BY-4.0 per the
+     upstream model card (attribution required; no share-alike). Verify on the
+     model page before redistributing. The GPU blob nemo8_kit.bin is generated
+     locally on the user's machine from nemo8.tnm and is not distributed.
+   - sherpa-onnx online punctuation model (k2-fsa/sherpa-onnx): Apache-2.0
+     (verify on the release page).
+ Because the weights are fetched, not shipped, this package does not
+ redistribute them; downstream redistributors who choose to bundle the weights
+ must comply with the licenses above.

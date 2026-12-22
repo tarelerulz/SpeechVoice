@@ -1,0 +1,30 @@
+{
+ "architecture": "sanotts",
+ "voice": "heart-nano",
+ "lineage": "en_us_e13b",
+ "parameters": 294279,
+ "sample_rate": 24000,
+ "hop_length": 256,
+ "n_fft": 1024,
+ "mels": 100,
+ "vocab_size": 62,
+ "dim": 62,
+ "blocks": 4,
+ "pw_hidden": 186,
+ "noise_channels": 4,
+ "dw_kernel": 7,
+ "embed_kernel": 7,
+ "duration": {
+  "hidden": 26,
+  "depth": 3,
+  "kernel": 5,
+  "max_tokens": 207,
+  "max_duration": 80
+ },
+ "acoustic": {
+  "hidden": 31,
+  "token_depth": 3,
+  "depth": 3,
+  "kernel": 5
+ }
+}

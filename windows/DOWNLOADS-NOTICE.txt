@@ -1,0 +1,9 @@
+SpeechVoice 1.2 - network setup for Windows 10 x64
+
+Click Install to download about 170 MB from GitHub, Hugging Face, NuGet and Python package hosts. Setup checks SHA-256 hashes before using the files. Keep about 1 GB free while installing. Speech runs locally after setup.
+
+Setup checks Microsoft Visual C++ x64. If needed it downloads the official installer from Microsoft (about 25 MB). Review its license and approve its prompt to proceed. This shared prerequisite may require an administrator. It remains installed when SpeechVoice is removed.
+
+The app source is GPL version 3 only, subject to the included upstream notices. External software and model licenses are separate. See README.md and downloads.txt in the source package before installing. No speech, user text or microphone audio is required for installation. Download hosts receive standard connection information.
+
+Close older SpeechVoice windows after saving your text so the new shortcuts can register.
