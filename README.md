@@ -8,9 +8,9 @@ Offline dictation (Oido) and read-aloud (Heart Nano) apps. Both are **test relea
 | Android 9+ (ARM64) | [android-v0.4](https://github.com/tarelerulz/SpeechVoice/releases/tag/android-v0.4) | [android/](android/) |
 | Linux amd64 (Intel/AMD) | [oido-dictate](https://github.com/tarelerulz/oido-dictate-deb/releases/tag/amd64-v0.1.6), [heart-tts](https://github.com/tarelerulz/heart-tts/releases/tag/amd64-v0.1.5) | [linux/](linux/) |
 
-## Speed
+## Speed and accuracy
 
-FreeBSD and Windows times for Oido and Heart Nano, and Oido word accuracy on FreeBSD: **[SPEED.md](SPEED.md)**
+**[All the numbers for every build, on one page](SPEED.md)**
 
 GPL-3.0. Bundled and downloaded parts keep their own licenses: see [android/notices/NOTICES.md](android/notices/NOTICES.md), [windows/notices](windows/notices) and [windows/README.md](windows/README.md).
 
