@@ -1,0 +1,11 @@
+Package: oido-dictate
+Version: 0.1.6+amd64.2
+Section: sound
+Priority: optional
+Architecture: amd64
+Maintainer: Tarel <334372633+tarelerulz@users.noreply.github.com>
+Homepage: https://github.com/tarelerulz/oido-dictate-deb
+Depends: python3 (>= 3.10), python3-numpy, python3-tk, wl-clipboard, xclip, alsa-utils, curl, ca-certificates, libc6 (>= 2.35), python3-venv, libportaudio2, wtype, xdotool, libwayland-client0, bzip2
+Description: Speak window for offline Oido dictation and punctuation
+ Floating desktop utility for X11 and Wayland. Models are fetched on
+ first launch. Subsequent speech processing runs on the local CPU.

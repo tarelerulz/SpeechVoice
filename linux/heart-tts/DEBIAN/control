@@ -1,0 +1,11 @@
+Package: heart-tts
+Version: 0.1.5+amd64.2
+Section: sound
+Priority: optional
+Architecture: amd64
+Maintainer: Tarel <334372633+tarelerulz@users.noreply.github.com>
+Homepage: https://github.com/tarelerulz/heart-tts
+Depends: python3 (>= 3.10), python3-numpy, python3-tk, wl-clipboard, xclip, alsa-utils, curl, ca-certificates, libc6 (>= 2.35), libespeak-ng1, espeak-ng-data, ffmpeg, libgomp1, libstdc++6 (>= 12), pipewire-bin | pipewire, pulseaudio-utils
+Description: Read Aloud with local Heart and Heart Nano voices
+ Floating desktop utility for X11 and Wayland. Models are fetched on
+ first launch. Subsequent speech processing runs on the local CPU.

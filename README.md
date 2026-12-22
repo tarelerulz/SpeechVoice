@@ -6,8 +6,7 @@ Offline dictation (Oido) and read-aloud (Heart Nano) apps. Both are **test relea
 |---|---|---|
 | Windows 10 x64 | [windows-v1.2.0](https://github.com/tarelerulz/SpeechVoice/releases/tag/windows-v1.2.0) | [windows/](windows/) |
 | Android 9+ (ARM64) | [android-v0.4](https://github.com/tarelerulz/SpeechVoice/releases/tag/android-v0.4) | [android/](android/) |
-
-Linux packages are in [oido-dictate-deb](https://github.com/tarelerulz/oido-dictate-deb/releases) and [heart-tts](https://github.com/tarelerulz/heart-tts/releases).
+| Linux amd64 (Intel/AMD) | [oido-dictate](https://github.com/tarelerulz/oido-dictate-deb/releases/tag/amd64-v0.1.6), [heart-tts](https://github.com/tarelerulz/heart-tts/releases/tag/amd64-v0.1.5) | [linux/](linux/) |
 
 ## Speed
 

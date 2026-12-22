@@ -1,0 +1,4 @@
+AMD64 port, 2026-12-18. GPL-3.0-only.
+See upstream-copyright for attribution and /usr/share/common-licenses/GPL-3.
+The original package description refers to ARM64. Model weights are downloaded separately.
+Based on Lokutor Oido and the tarelerulz Pi port. See upstream-copyright for model credits.

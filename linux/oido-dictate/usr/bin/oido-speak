@@ -1,0 +1,24 @@
+#!/bin/sh
+# Launch the Speak dictation window. Sets the packaged paths, then runs stt.py
+# with the private venv python (which has sounddevice + sherpa_onnx). Users can
+# override any OIDO_* / GPUPORT_* variable in the environment.
+set -e
+
+PREFIX=/opt/oido-dictate
+MODELS_SYS=/var/lib/oido-dictate/models
+MODELS_USER="${XDG_CACHE_HOME:-$HOME/.cache}/oido-dictate/models"
+
+# Prefer the system models dir if populated, else the per-user cache.
+if [ -f "$MODELS_SYS/nemo8.tnm" ]; then MODELS="$MODELS_SYS"; else MODELS="$MODELS_USER"; fi
+
+export OIDO_MODEL="${OIDO_MODEL:-$MODELS/nemo8.tnm}"
+export OIDO_LM="${OIDO_LM:-$MODELS/nemo_lm.tlm}"
+export OIDO_KIT="${OIDO_KIT:-$PREFIX/gpu-port-kit}"
+export OIDO_PUNCT_PY="${OIDO_PUNCT_PY:-${XDG_DATA_HOME:-$HOME/.local/share}/oido-dictate/venv/bin/python}"
+export OIDO_PUNCT_MODEL="${OIDO_PUNCT_MODEL:-$MODELS/sherpa-onnx-online-punct-en}"
+export GPUPORT_WORK="${GPUPORT_WORK:-${XDG_CACHE_HOME:-$HOME/.cache}/oido-dictate/gpu-work}"
+mkdir -p "$GPUPORT_WORK"
+
+export DICTATE_METHOD="${DICTATE_METHOD:-ime}"
+oido-setup --gui || exit 1
+exec "$OIDO_PUNCT_PY" "$PREFIX/stt.py" "$@"

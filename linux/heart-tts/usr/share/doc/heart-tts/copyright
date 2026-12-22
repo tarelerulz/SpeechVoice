@@ -1,0 +1,4 @@
+AMD64 port, 2026-12-18. GPL-3.0-only.
+See upstream-copyright for attribution and /usr/share/common-licenses/GPL-3.
+The original package description refers to ARM64. Model weights are downloaded separately.
+Audio.cpp by ShugoAI LLC and contributors, Apache-2.0. See audio-LICENSE and /usr/share/common-licenses/Apache-2.0.
