@@ -1,0 +1,43 @@
+.TH HEART\-TTS\-BENCH 1 "2026-12-28" "heart-tts" "User Commands"
+.SH NAME
+heart\-tts\-bench \- time how fast speech is made
+.SH SYNOPSIS
+.B heart\-tts\-bench
+.RB [ \-\-quick ]
+.RB [ heart ]
+.RB [ heart\-nano ]
+.SH DESCRIPTION
+Makes speech from texts of different lengths and shows how long each took. No
+sound is played. With no voice named, both are tested.
+.PP
+Close other busy programs first, or the times will be too high.
+.SH OPTIONS
+.TP
+.B \-\-quick
+Test 3 text lengths instead of 4.
+.SH OUTPUT
+Times are in milliseconds, the middle of 3 runs.
+.TP
+.B audio
+Length of the speech, in seconds.
+.TP
+.B process
+The engine is started fresh.
+.TP
+.B kept
+The engine is already loaded.
+.TP
+.B full
+Already loaded, plus the step that makes the sound clearer.
+.TP
+.B x real
+How many times faster than talking speed, from the
+.B kept
+time.
+.SH EXAMPLES
+.nf
+heart\-tts\-bench \-\-quick heart\-nano
+.fi
+.SH SEE ALSO
+.BR heart\-say (1),
+.BR heart\-tts\-doctor (1)

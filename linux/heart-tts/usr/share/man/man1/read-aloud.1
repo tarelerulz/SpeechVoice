@@ -1,0 +1,44 @@
+.TH READ\-ALOUD 1 "2026-12-28" "heart-tts" "User Commands"
+.SH NAME
+read\-aloud \- window that reads highlighted text aloud
+.SH SYNOPSIS
+.B read\-aloud
+.SH DESCRIPTION
+Opens the small Read Aloud window. Highlight or copy text in any app, then click
+READ. Click STOP to end early. The window also lets you choose the voice
+.RB ( heart
+or
+.BR heart\-nano ),
+the speed (0.75 to 2) and the engine.
+.PP
+The speech is made on this computer. The first run downloads the voices and needs
+the internet. Later runs do not.
+.PP
+To speak from the terminal, use
+.BR heart\-say (1).
+.SH ENVIRONMENT
+.TP
+.B HEART_ENGINE
+Engine selected at start:
+.B auto
+(keeps the engine loaded) or
+.B cpu
+(starts it for every sentence).
+.TP
+.B HEART_SERVE
+Set to
+.B off
+to never start the local speech server.
+.TP
+.B HEART_MODELS
+Folder holding the voices.
+.SH FILES
+.TP
+.I ~/.local/share/heart\-tts/models
+The downloaded voices.
+.TP
+.I ~/.config/heart\-tts/engine
+The saved engine choice.
+.SH SEE ALSO
+.BR heart\-say (1),
+.BR heart\-tts\-doctor (1)

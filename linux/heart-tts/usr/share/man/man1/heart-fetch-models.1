@@ -1,0 +1,39 @@
+.TH HEART\-FETCH\-MODELS 1 "2026-12-28" "heart-tts" "User Commands"
+.SH NAME
+heart\-fetch\-models \- download the Heart voices
+.SH SYNOPSIS
+.B heart\-fetch\-models
+.RB [ \-\-repair ]
+.RB [ \-\-gui ]
+.SH DESCRIPTION
+Downloads the
+.B heart
+and
+.B heart\-nano
+voices and verifies their checksums. It needs the internet. If both are already
+there it does nothing and prints nothing.
+.PP
+Run it as your normal user, not with sudo. The other Heart commands, except
+.BR heart\-tts\-doctor (1),
+also run it when they start.
+.SH OPTIONS
+.TP
+.B \-\-repair
+Check again and replace any damaged file.
+.TP
+.B \-\-gui
+Show progress in a window instead of the terminal.
+.SH ENVIRONMENT
+.TP
+.B HEART_MODELS
+Folder to use for the voices.
+.SH FILES
+.TP
+.I ~/.local/share/heart\-tts/models
+The voices. Removing the package leaves them in place.
+.TP
+.I ~/.cache/heart\-tts/setup.log
+What the download did. Look here if it fails.
+.SH SEE ALSO
+.BR heart\-say (1),
+.BR heart\-tts\-doctor (1)

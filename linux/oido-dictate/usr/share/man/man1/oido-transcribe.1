@@ -1,0 +1,83 @@
+.TH OIDO\-TRANSCRIBE 1 "2026-12-28" "oido-dictate" "User Commands"
+.SH NAME
+oido\-transcribe \- turn sound files into text, offline
+.SH SYNOPSIS
+.B oido\-transcribe
+.RB [ \-t ]
+.I FILE ...
+.SH DESCRIPTION
+Listens to each
+.I FILE
+and prints the words, using the same Oido speech engine as
+.BR oido\-speak (1).
+Everything runs on this computer. Nothing is sent anywhere.
+.PP
+English only. The text has no punctuation.
+.PP
+Run
+.BR oido\-setup (1)
+once first to download the models.
+.PP
+16 kHz mono 16-bit WAV files are read directly. Any other sound file, and the
+sound in a video, is converted first, which needs
+.BR ffmpeg (1).
+.PP
+Recordings longer than 15 seconds are cut into pieces at quiet spots.
+.SH OPTIONS
+.TP
+.BR \-t ", " \-\-time
+Also show the time taken, in milliseconds. "With loading" includes starting the
+engine. "Already loaded" is the middle of 5 more runs, which is how dictation
+works. The times go to standard error, so they stay out of a saved text file.
+.TP
+.BR \-h ", " \-\-help
+Show a short help text.
+.SH EXAMPLES
+Print the words in a recording:
+.PP
+.RS
+.nf
+oido\-transcribe talk.wav
+.fi
+.RE
+.PP
+Save them to a file:
+.PP
+.RS
+.nf
+oido\-transcribe talk.mp3 > talk.txt
+.fi
+.RE
+.PP
+Test the speed of this computer:
+.PP
+.RS
+.nf
+oido\-transcribe \-\-time jfk.wav
+.fi
+.RE
+.SH OUTPUT
+With one file, only the text is printed. With several, each line starts with the
+file name and a colon.
+.SH EXIT STATUS
+0 if every file was read, 1 if any file failed, 2 if the command was typed wrong.
+.SH ENVIRONMENT
+.TP
+.B TASR_THREADS
+Processor threads to use. The default is 3.
+.TP
+.B OIDO_CLI
+Use this engine program instead of choosing one for the processor.
+.TP
+.BR OIDO_MODEL ", " OIDO_LM
+Use these speech and language model files.
+.SH FILES
+.TP
+.I ~/.cache/oido\-dictate/models
+The downloaded models.
+.I /var/lib/oido\-dictate/models
+is used instead if it holds them.
+.SH SEE ALSO
+.BR oido\-speak (1),
+.BR oido\-setup (1),
+.BR oido\-doctor (1)
