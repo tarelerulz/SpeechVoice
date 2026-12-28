@@ -1,5 +1,5 @@
 Package: heart-tts
-Version: 0.1.5+amd64.2
+Version: 0.1.5+amd64.3
 Section: sound
 Priority: optional
 Architecture: amd64

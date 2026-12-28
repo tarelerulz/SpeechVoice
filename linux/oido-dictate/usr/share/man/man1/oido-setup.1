@@ -1,0 +1,38 @@
+.TH OIDO\-SETUP 1 "2026-12-28" "oido-dictate" "User Commands"
+.SH NAME
+oido\-setup \- download what Oido needs
+.SH SYNOPSIS
+.B oido\-setup
+.RB [ \-\-repair ]
+.RB [ \-\-gui ]
+.SH DESCRIPTION
+Downloads the speech, language and punctuation models and sets up private Python
+parts in your home folder. It needs the internet. If everything is already there
+it does nothing and prints nothing.
+.PP
+Run it as your normal user, not with sudo.
+.BR oido\-speak (1)
+also runs it on first start.
+.SH OPTIONS
+.TP
+.B \-\-repair
+Run setup again, even if it looks complete.
+.TP
+.B \-\-gui
+Show progress in a window instead of the terminal.
+.SH FILES
+.TP
+.I ~/.cache/oido\-dictate/models
+The models.
+.TP
+.I ~/.local/share/oido\-dictate/venv
+Private Python parts.
+.TP
+.I ~/.cache/oido\-dictate/setup.log
+What setup did. Look here if it fails.
+.PP
+Removing the package leaves these files in place.
+.SH SEE ALSO
+.BR oido\-fetch\-models (1),
+.BR oido\-doctor (1),
+.BR oido\-transcribe (1)

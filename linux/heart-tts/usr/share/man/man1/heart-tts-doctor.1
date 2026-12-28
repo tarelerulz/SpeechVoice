@@ -1,0 +1,17 @@
+.TH HEART\-TTS\-DOCTOR 1 "2026-12-28" "heart-tts" "User Commands"
+.SH NAME
+heart\-tts\-doctor \- check that reading aloud can work
+.SH SYNOPSIS
+.B heart\-tts\-doctor
+.SH DESCRIPTION
+Checks the engine, voices and sound tools, then makes a short piece of speech
+without playing it. Each line says ok, warn or FAIL, and most problems come with
+a suggested fix.
+.PP
+If a voice is missing, run
+.BR heart\-fetch\-models (1).
+.SH EXIT STATUS
+0 if speech can be made (warnings are allowed), 1 if something blocks it.
+.SH SEE ALSO
+.BR heart\-say (1),
+.BR heart\-fetch\-models (1)

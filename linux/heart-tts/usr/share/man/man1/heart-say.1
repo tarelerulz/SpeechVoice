@@ -1,0 +1,87 @@
+.TH HEART\-SAY 1 "2026-12-28" "heart-tts" "User Commands"
+.SH NAME
+heart\-say \- speak text aloud from the terminal
+.SH SYNOPSIS
+.B heart\-say
+.RB [ \-\-engine
+.BR auto | cpu ]
+.RI [ TEXT ...]
+.SH DESCRIPTION
+Speaks
+.I TEXT
+through your speakers. With no text, it speaks the highlighted text, or the
+clipboard if nothing is highlighted.
+.PP
+The speech is made on this computer. The first run downloads the voices and needs
+the internet. Later runs do not.
+.PP
+It does not read standard input. To speak a file, see the examples.
+.SH OPTIONS
+.TP
+.BR "\-\-engine auto" | cpu
+.B auto
+keeps the speech engine loaded so later sentences start sooner.
+.B cpu
+starts it fresh for every sentence. This option must come first.
+.PP
+There is no
+.B \-\-help
+option: any other words are spoken.
+.SH EXAMPLES
+.nf
+heart\-say "Hello there"
+.fi
+.PP
+Use the smaller, faster voice at one and a half times speed:
+.PP
+.RS
+.nf
+HEART_VOICE=heart\-nano HEART_SPEED=1.5 heart\-say "Hello there"
+.fi
+.RE
+.PP
+Speak a short text file:
+.PP
+.RS
+.nf
+heart\-say "$(cat notes.txt)"
+.fi
+.RE
+.SH ENVIRONMENT
+.TP
+.B HEART_VOICE
+.B heart
+(the default) or
+.BR heart\-nano .
+.TP
+.B HEART_SPEED
+Speed from 0.5 to 2. The default is 1.0. The pitch stays the same.
+.TP
+.B HEART_ENGINE
+Same as
+.BR \-\-engine .
+.TP
+.B HEART_SERVE
+Set to
+.B off
+to never start the local speech server.
+.TP
+.B HEART_SERVER_PORT
+Port for that server. The default is 8098.
+.TP
+.B HEART_MODELS
+Folder holding the voices.
+.SH FILES
+.TP
+.I ~/.local/share/heart\-tts/models
+The downloaded voices.
+.TP
+.I ~/.config/heart\-tts/engine
+The saved engine choice, used when none is given.
+.SH NOTES
+Other users of the computer may be able to see the text in the process list while
+it is being spoken.
+.SH SEE ALSO
+.BR read\-aloud (1),
+.BR heart\-tts\-doctor (1),
+.BR heart\-tts\-bench (1)

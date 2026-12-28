@@ -1,0 +1,25 @@
+.TH OIDO\-DOCTOR 1 "2026-12-28" "oido-dictate" "User Commands"
+.SH NAME
+oido\-doctor \- check that dictation can work
+.SH SYNOPSIS
+.B oido\-doctor
+.RB [ \-\-quick ]
+.SH DESCRIPTION
+Checks the engine, models, Python parts, microphone and typing tools, then runs
+the engine once on 2 seconds of silence. Each line says ok, warn or FAIL, and
+problems come with a suggested fix. It changes nothing.
+.PP
+Run it from your desktop, not over ssh, so it can see the session and microphone.
+.PP
+A missing microphone counts as a FAIL, but
+.BR oido\-transcribe (1)
+works without one.
+.SH OPTIONS
+.TP
+.B \-\-quick
+Skip the engine test.
+.SH EXIT STATUS
+0 if dictation is ready (warnings are allowed), 1 if something blocks it.
+.SH SEE ALSO
+.BR oido\-setup (1),
+.BR oido\-speak (1)

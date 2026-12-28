@@ -41,6 +41,7 @@ gcc -O2 -I"$stage" imetype.c "$stage/ime.c" -lwayland-client -o "$ob/imetype"
 strip "$hb"/* "$ob"/*
 for name in heart-tts oido-dictate; do
  root="$stage/$name"
+ gzip -9n "$root"/usr/share/man/man1/*.1
  find "$root" -type d -exec chmod 755 {} +
  find "$root" -type f -exec chmod 644 {} +
  chmod 755 "$root"/usr/bin/* "$root"/DEBIAN/postinst

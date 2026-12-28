@@ -7,7 +7,7 @@ Two separate Debian packages, based on tarelerulz/oido-dictate-deb 0.1.6 and tar
 Download both .deb files and SHA256SUMS to a folder, open a terminal there and run
 
     sha256sum -c SHA256SUMS
-    sudo apt install ./oido-dictate_0.1.6+amd64.2_amd64.deb ./heart-tts_0.1.5+amd64.2_amd64.deb
+    sudo apt install ./oido-dictate_0.1.6+amd64.3_amd64.deb ./heart-tts_0.1.5+amd64.3_amd64.deb
 
 Install either package on its own by omitting the other filename. These use the same package names as the Pi releases. Run the apps as your normal desktop user. Use a full desktop session with a microphone and sound output. WSL1 without a separate display/audio bridge cannot provide the full desktop experience.
 

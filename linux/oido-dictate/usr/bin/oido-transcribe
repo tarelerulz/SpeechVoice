@@ -1,0 +1,218 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""oido-transcribe: turn sound files into text, offline, with the Oido engine."""
+import argparse
+import os
+import shutil
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+import wave
+
+RATE = 16000
+MAX_S = 15          # longer recordings are cut into pieces of at most this many seconds
+MIN_S = 6           # ... at the quietest spot between MIN_S and MAX_S
+RUNS = 5            # --time: timed runs with the engine already loaded
+
+PREFIX = os.environ.get("OIDO_PREFIX", "/opt/oido-dictate")
+
+
+class Problem(Exception):
+    pass
+
+
+def find_models():
+    """Same rule as oido-speak: the system folder if it is filled, else the user's cache."""
+    folder = "/var/lib/oido-dictate/models"
+    if not os.path.isfile(os.path.join(folder, "nemo8.tnm")):
+        cache = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
+        folder = os.path.join(cache, "oido-dictate", "models")
+    model = os.environ.get("OIDO_MODEL") or os.path.join(folder, "nemo8.tnm")
+    lm = os.environ.get("OIDO_LM") or os.path.join(folder, "nemo_lm.tlm")
+    for path in (model, lm):
+        if not os.path.isfile(path):
+            raise Problem("model not found: %s\nDownload the models first with:  oido-setup" % path)
+    return model, lm
+
+
+def find_engines():
+    """Engines to try, best first."""
+    forced = os.environ.get("OIDO_CLI")
+    if forced:
+        found = [forced]
+    else:
+        plain = os.path.join(PREFIX, "bin", "tasr_cli")
+        found = [plain]
+        try:
+            with open("/proc/cpuinfo") as f:
+                flags = next(row for row in f if row.startswith("flags")).split()
+            if "avx" in flags and "sse4_1" in flags:
+                found.insert(0, plain + "_fast2")
+        except (OSError, StopIteration):
+            pass
+    found = [p for p in found if os.access(p, os.X_OK)]
+    if not found:
+        raise Problem("Oido engine not found. Is oido-dictate installed?")
+    return found
+
+
+class Engine:
+    """One engine process, kept loaded for all files."""
+
+    def __init__(self, exe, model, lm):
+        env = dict(os.environ)
+        env.setdefault("TASR_THREADS", "3")
+        self.proc = subprocess.Popen([exe, model, "--lm", lm, "--beam", "4", "--serve"],
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=env)
+
+    def text(self, path):
+        try:
+            self.proc.stdin.write(os.fsencode(path) + b"\n")
+            self.proc.stdin.flush()
+            line = self.proc.stdout.readline()
+        except OSError:
+            line = b""
+        if not line.endswith(b"\n"):
+            raise Problem("the engine stopped unexpectedly (run: oido-doctor)")
+        return line.decode("utf-8", "replace").split("\t", 1)[1].strip()
+
+    def close(self):
+        try:
+            self.proc.stdin.close()
+        except OSError:
+            pass
+        try:
+            self.proc.wait(timeout=2)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+            self.proc.wait()
+        self.proc.stdout.close()
+
+
+def read_sound(path):
+    """The file as 16 kHz mono 16-bit samples (bytes)."""
+    if not os.path.isfile(path):
+        raise Problem("no such file")
+    try:
+        with wave.open(path, "rb") as w:
+            if (w.getframerate(), w.getnchannels(), w.getsampwidth()) == (RATE, 1, 2):
+                return w.readframes(w.getnframes())
+    except (wave.Error, EOFError):
+        pass                                  # not a plain WAV: let ffmpeg try
+    if not shutil.which("ffmpeg"):
+        raise Problem("this file must be converted first, which needs ffmpeg.\n"
+                      "Install it with:  sudo apt install ffmpeg")
+    run = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", "file:" + path, "-vn",
+                          "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-"],
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if run.returncode or not run.stdout:
+        why = run.stderr.decode("utf-8", "replace").strip().splitlines()
+        raise Problem("ffmpeg could not read any sound from it" + (": " + why[-1] if why else ""))
+    return run.stdout
+
+
+def split(pcm):
+    """Cut a long recording at quiet spots so no piece is longer than MAX_S."""
+    if len(pcm) <= MAX_S * RATE * 2:
+        return [pcm]
+    import numpy as np                        # slow to load, so only for long files
+    hop = RATE // 50                          # 20 ms
+    x = np.frombuffer(pcm, "<i2")
+    pieces, start = [], 0
+    while len(x) - start > MAX_S * RATE:
+        part = x[start + MIN_S * RATE:start + MAX_S * RATE].astype(np.float32)
+        loud = np.square(part[:len(part) // hop * hop].reshape(-1, hop)).mean(axis=1)
+        smooth = np.convolve(loud, np.ones(15) / 15, "valid")          # quietest 300 ms
+        cut = start + MIN_S * RATE + (int(smooth.argmin()) + 7) * hop
+        pieces.append(x[start:cut].tobytes())
+        start = cut
+    pieces.append(x[start:].tobytes())
+    return pieces
+
+
+def main():
+    ap = argparse.ArgumentParser(
+        prog="oido-transcribe",
+        description="Turn sound files into text on this computer. Nothing is sent anywhere.",
+        epilog="More: man oido-transcribe")
+    ap.add_argument("files", nargs="+", metavar="FILE",
+                    help="sound file (WAV; MP3, M4A, video and others need ffmpeg)")
+    ap.add_argument("-t", "--time", action="store_true",
+                    help="also show how long it took, in milliseconds")
+    args = ap.parse_args()
+
+    failed = False
+    engine = None
+    try:
+        model, lm = find_models()
+        engines = find_engines()
+        shm = "/dev/shm" if os.access("/dev/shm", os.W_OK) else None
+        with tempfile.TemporaryDirectory(prefix="oido-", dir=shm) as tmp:
+            for name in args.files:
+                try:
+                    pcm = read_sound(name)
+                except (Problem, OSError) as e:
+                    print("oido-transcribe: %s: %s" % (name, e), file=sys.stderr)
+                    failed = True
+                    continue
+                paths = []
+                for i, piece in enumerate(split(pcm)):
+                    paths.append(os.path.join(tmp, "%d.wav" % i))
+                    with wave.open(paths[-1], "wb") as w:
+                        w.setnchannels(1)
+                        w.setsampwidth(2)
+                        w.setframerate(RATE)
+                        w.writeframes(piece)
+
+                def once():
+                    return " ".join(filter(None, [engine.text(p) for p in paths]))
+
+                if args.time and engine:      # a fresh start, so "with loading" is true for every file
+                    engine.close()
+                    engine = None
+                t0 = time.perf_counter()
+                while True:
+                    try:
+                        if engine is None:
+                            engine = Engine(engines[0], model, lm)
+                        text = once()
+                        break
+                    except (Problem, OSError):
+                        if engine:
+                            engine.close()
+                            engine = None
+                        if len(engines) == 1:
+                            raise
+                        engines.pop(0)        # fast engine failed: use the plain one
+                        t0 = time.perf_counter()
+                first = (time.perf_counter() - t0) * 1000
+                print(name + ": " + text if len(args.files) > 1 else text, flush=True)
+                if args.time:
+                    runs = []
+                    for _ in range(RUNS):
+                        t0 = time.perf_counter()
+                        once()
+                        runs.append((time.perf_counter() - t0) * 1000)
+                    print("sound length:   %6d ms\n"
+                          "with loading:   %6d ms\n"
+                          "already loaded: %6d ms  (middle of %d runs)\n"
+                          "engine:         %s, %s threads"
+                          % (len(pcm) / 2 / RATE * 1000, round(first), round(statistics.median(runs)), RUNS,
+                             os.path.basename(engines[0]), os.environ.get("TASR_THREADS", "3")),
+                          file=sys.stderr)
+    except (Problem, OSError) as e:
+        print("oido-transcribe: %s" % e, file=sys.stderr)
+        failed = True
+    finally:
+        if engine:
+            engine.close()
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        sys.exit(130)

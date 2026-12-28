@@ -1,0 +1,33 @@
+.TH OIDO\-FETCH\-MODELS 1 "2026-12-28" "oido-dictate" "User Commands"
+.SH NAME
+oido\-fetch\-models \- download or check only the Oido models
+.SH SYNOPSIS
+.B oido\-fetch\-models
+.RB [ cpu | check ]
+.SH DESCRIPTION
+Downloads the speech, language and punctuation models and verifies their
+checksums. Files that are already correct are kept, and a broken download is
+continued.
+.PP
+Most people should use
+.BR oido\-setup (1),
+which does this and also sets up the Python parts dictation needs.
+.SH COMMANDS
+.TP
+.B cpu
+Download anything missing. This is the default.
+.TP
+.B check
+Only check the files on disk. Never uses the network.
+.SH EXIT STATUS
+0 if every model is present and correct, 1 if something is missing or failed.
+.SH ENVIRONMENT
+.TP
+.B OIDO_MODELS_DIR
+Folder to use. By default this is
+.I /var/lib/oido\-dictate/models
+if you can write there, otherwise
+.IR ~/.cache/oido\-dictate/models .
+.SH SEE ALSO
+.BR oido\-setup (1),
+.BR oido\-doctor (1)

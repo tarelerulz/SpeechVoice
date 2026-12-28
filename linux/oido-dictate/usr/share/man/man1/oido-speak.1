@@ -1,0 +1,60 @@
+.TH OIDO\-SPEAK 1 "2026-12-28" "oido-dictate" "User Commands"
+.SH NAME
+oido\-speak \- dictate into any window
+.SH SYNOPSIS
+.B oido\-speak
+.SH DESCRIPTION
+Opens the small Speak window. Click START, click where you want the text, and
+talk. Each phrase is typed when you pause. Click STOP to end.
+.PP
+Speech is turned into text on this computer. The first run downloads the models
+and needs the internet. Later runs do not.
+.PP
+Run it as your normal user, not with sudo. To turn a sound file into text, use
+.BR oido\-transcribe (1).
+.SH EXAMPLES
+Wait longer before ending a phrase (1.2 seconds of quiet):
+.PP
+.RS
+.nf
+OIDO_SILENCE=1.2 oido\-speak
+.fi
+.RE
+.SH ENVIRONMENT
+.TP
+.B OIDO_SILENCE
+Seconds of quiet that end a phrase. The default is 0.7.
+.TP
+.B OIDO_MIC
+Microphone name or number, if the default one is wrong.
+.TP
+.B OIDO_THRESH_DB
+How far above the room noise speech must be, in dB. The default is 10. Lower it
+if quiet speech is missed.
+.TP
+.B OIDO_PUNCT
+Set to 0 to turn off automatic punctuation.
+.TP
+.B DICTATE_METHOD
+How text is entered on Wayland:
+.B ime
+(the default),
+.B type
+or
+.BR paste .
+On X11 text is always typed with
+.BR xdotool (1).
+.TP
+.B TASR_THREADS
+Processor threads to use. The default is 3.
+.SH FILES
+.TP
+.I ~/.cache/oido\-dictate/models
+The downloaded models.
+.TP
+.I ~/.local/share/oido\-dictate/venv
+Private Python parts.
+.SH SEE ALSO
+.BR oido\-transcribe (1),
+.BR oido\-setup (1),
+.BR oido\-doctor (1)
