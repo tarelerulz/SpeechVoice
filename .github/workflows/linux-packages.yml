@@ -3,7 +3,7 @@
 name: Linux packages
 on:
   push:
-    branches: [oido-transcribe-man-pages]
+    branches: [main]
     paths: ["linux/**", ".github/workflows/linux-packages.yml"]
   workflow_dispatch:
 permissions:
