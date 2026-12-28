@@ -1,0 +1,83 @@
+# Builds the two Linux packages, then installs and tests them. Publishes nothing:
+# the .deb files are attached to the run page.
+name: Linux packages
+on:
+  push:
+    branches: [oido-transcribe-man-pages]
+    paths: ["linux/**", ".github/workflows/linux-packages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-22.04      # old enough that the packages also run on Mint 21
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential git cmake ninja-build libwayland-dev libwayland-bin dpkg-dev
+      - run: JOBS=$(nproc) bash linux/build.sh
+      - name: Check contents
+        run: |
+          cd linux/dist
+          cat SHA256SUMS
+          for d in *.deb; do dpkg-deb -f "$d" Package Version; dpkg-deb -c "$d" | grep -E 'usr/bin/.|man1/.'; done
+          [ "$(for d in *.deb; do dpkg-deb -c "$d"; done | grep -c 'man1/.*\.1\.gz')" = 10 ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: linux/dist/*
+          if-no-files-found: error
+  test:
+    needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["linuxmintd/mint21.3-amd64", "linuxmintd/mint22-amd64", "debian:12"]
+    container: ${{ matrix.image }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-packages
+      - name: Install
+        run: |
+          grep PRETTY /etc/os-release; grep -m1 'model name' /proc/cpuinfo; nproc
+          sha256sum -c SHA256SUMS
+          apt-get update
+          apt-get install -y --no-install-recommends ./oido-dictate_*.deb ./heart-tts_*.deb
+      - name: Download models
+        run: |
+          oido-setup || { cat ~/.cache/oido-dictate/setup.log; exit 1; }
+          heart-fetch-models || { cat ~/.cache/heart-tts/setup.log; exit 1; }
+      - name: Speech to text
+        run: |
+          curl -fsSLO https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/samples/jfk.wav
+          want="and so my fellow americans ask not what your country can do for you ask what you can do for your country"
+          oido-transcribe --time jfk.wav > fast.txt
+          cat fast.txt
+          [ "$(cat fast.txt)" = "$want" ]
+          echo "--- plain engine"
+          OIDO_CLI=/opt/oido-dictate/bin/tasr_cli oido-transcribe --time jfk.wav > plain.txt
+          [ "$(cat plain.txt)" = "$want" ]
+          echo "--- converted file"
+          ffmpeg -v error -i jfk.wav -ar 44100 -ac 2 jfk.flac
+          [ "$(oido-transcribe jfk.flac)" = "$want" ]
+      - name: Text to speech
+        run: |
+          heart-tts-doctor
+          heart-tts-bench --quick | tee bench.txt
+          ! grep -q failed bench.txt
+          [ "$(grep -c ' ms ' bench.txt)" = 6 ]
+      - name: oido-doctor (no microphone here, so one FAIL is expected)
+        run: |
+          oido-doctor | tee doctor.txt || true
+          grep -q 'engine ran and exited cleanly' doctor.txt
+          [ "$(grep -c FAIL doctor.txt)" -le 2 ]
